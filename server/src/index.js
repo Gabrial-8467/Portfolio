@@ -14,6 +14,7 @@ import { logger } from './utils/logger.js';
 
 import authRoutes from './routes/authRoutes.js';
 import publicApiKeyRoutes from './routes/publicApiKeyRoutes.js';
+import publicRoutes from './routes/publicRoutes.js';
 import portfolioRoutes from './routes/portfolioRoutes.js';
 import apiKeyRoutes from './routes/apiKeyRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
@@ -73,6 +74,7 @@ app.use('/api', apiLimiter);
 app.use('/api/auth', authRoutes);
 
 app.use('/api/v1', publicApiKeyRoutes);
+app.use('/api/public', publicRoutes);
 app.use('/api/portfolios', authRequired, portfolioRoutes);
 app.use('/api/api-keys', authRequired, apiKeyRoutes);
 app.use('/api/uploads', authRequired, uploadRoutes);

@@ -32,14 +32,8 @@ class ApiError extends Error {
 }
 
 async function request(path, { apiKey } = {}) {
-  if (!apiKey) {
-    throw new ApiError(
-      'API key is missing. Add VITE_API_KEY to your frontend/.env and restart the dev server.',
-      401
-    );
-  }
-
-  const headers = { Accept: 'application/json', Authorization: `Bearer ${apiKey}` };
+  const headers = { Accept: 'application/json' };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 
   let response;
   try {
@@ -70,5 +64,8 @@ export const api = {
   public: {
     getPortfolioByKey: (apiKey = API_KEY) => request('/api/v1/portfolio', { apiKey }),
     getSectionByKey: (key, apiKey = API_KEY) => request(`/api/v1/section/${key}`, { apiKey }),
+    getPortfolioBySlug: (slug) => request(`/api/public/portfolio/${encodeURIComponent(slug)}`),
+    getSectionBySlug: (slug, key) =>
+      request(`/api/public/portfolio/${encodeURIComponent(slug)}/section/${encodeURIComponent(key)}`),
   },
 };

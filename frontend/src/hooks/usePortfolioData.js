@@ -62,7 +62,17 @@ export function usePortfolioData(slug, customApiKey) {
     dispatch({ type: 'FETCH_START' });
 
     try {
-      const portfolio = await api.portfolio.get(effectiveApiKey);
+      let portfolio;
+      if (customApiKey) {
+        portfolio = await api.portfolio.get(customApiKey);
+      } else if (slug) {
+        portfolio = await api.public.getPortfolioBySlug(slug);
+      } else if (API_KEY) {
+        portfolio = await api.portfolio.get(API_KEY);
+      } else {
+        portfolio = await api.public.getPortfolioBySlug(targetSlug);
+      }
+
       const sections = portfolio?.sections || [];
       const siteContent = sectionValue(sections, 'site', {});
       const site = { ...SITE, ...siteContent };
@@ -98,10 +108,10 @@ export function usePortfolioData(slug, customApiKey) {
     } catch (err) {
       dispatch({
         type: 'FETCH_ERROR',
-        error: err.message || 'Could not reach the Content API with the provided API key.',
+        error: err.message || 'Could not load portfolio data.',
       });
     }
-  }, [targetSlug, effectiveApiKey]);
+  }, [slug, customApiKey, targetSlug]);
 
   useEffect(() => {
     load();
