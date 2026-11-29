@@ -1,8 +1,10 @@
 import { useState, useRef } from 'react';
-import { ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowUpRight, Code2, BookOpen } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
+import CaseStudyModal from './CaseStudyModal';
+import { caseStudies } from '../data/caseStudies';
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, onOpenCaseStudy }) {
   const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -32,6 +34,7 @@ function ProjectCard({ project, index }) {
 
   const tags = Array.isArray(project.tags) ? project.tags : [];
   const projectNumber = String(index + 1).padStart(2, '0');
+  const hasCaseStudy = Boolean(project.caseStudyId && caseStudies[project.caseStudyId]);
 
   return (
     <div
@@ -40,7 +43,7 @@ function ProjectCard({ project, index }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      data-cursor="VIEW"
+      data-cursor={hasCaseStudy ? 'CASE STUDY' : 'VIEW'}
       style={{
         transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
       }}
@@ -68,7 +71,17 @@ function ProjectCard({ project, index }) {
 
       {/* Action Link Footer */}
       <div className="project-card-footer">
-        {project.link ? (
+        {hasCaseStudy ? (
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(caseStudies[project.caseStudyId])}
+            className="project-action-link case-study-action-btn"
+            data-cursor="READ"
+          >
+            <span>Read Case Study</span>
+            <span className="action-circle-icon"><BookOpen size={16} /></span>
+          </button>
+        ) : project.link ? (
           <a
             href={project.link}
             target="_blank"
@@ -89,6 +102,7 @@ function ProjectCard({ project, index }) {
 
 export default function Projects({ projects = [] }) {
   const [sectionRef, isInView] = useInView({ threshold: 0.1 });
+  const [selectedStudy, setSelectedStudy] = useState(null);
   const projectList = Array.isArray(projects) && projects.length > 0 ? projects : [];
 
   return (
@@ -103,7 +117,7 @@ export default function Projects({ projects = [] }) {
             <h2 className="section-main-title">Engineered to Perform</h2>
           </div>
           <p className="section-header-desc">
-            A curated showcase of full-stack web applications, AI frameworks, and distributed mobile tools.
+            A curated showcase of enterprise production platforms, financial concurrency architectures, and full-stack web applications.
           </p>
         </div>
 
@@ -114,10 +128,17 @@ export default function Projects({ projects = [] }) {
               key={project.name || index}
               project={project}
               index={index}
+              onOpenCaseStudy={(study) => setSelectedStudy(study)}
             />
           ))}
         </div>
       </div>
+
+      {/* Case Study Modal */}
+      <CaseStudyModal
+        study={selectedStudy}
+        onClose={() => setSelectedStudy(null)}
+      />
     </section>
   );
 }

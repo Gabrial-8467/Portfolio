@@ -6,6 +6,7 @@ export const projects = [
     desc: 'Enterprise franchise POS & royalty calculation platform. Features PostgreSQL row-level lock ordering for concurrency safety, automated GST policies, FIFO financial adjustments, offline order reconciliation, and thermal receipt print services.',
     tags: ['Express.js', 'PostgreSQL', 'React', 'Financial Systems', 'Thermal Printing'],
     link: null,
+    caseStudyId: 'pos',
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ export const projects = [
     desc: 'Full-stack enterprise CRM platform engineered with Express, TypeScript, PostgreSQL (Prisma ORM), and React. Features lead & customer lifecycles, interactive Kanban deal boards, high-precision financial expense analytics (Decimal 14,2), and role-based permissions.',
     tags: ['TypeScript', 'Express.js', 'Prisma ORM', 'PostgreSQL', 'React', 'Tailwind'],
     link: null,
+    caseStudyId: 'sales-crm',
   },
   {
     id: 3,
