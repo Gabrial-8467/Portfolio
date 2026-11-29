@@ -48,9 +48,9 @@ export const FOOTER_NAV = [
 
 export const STATS = [
   {
-    label: 'MERN Stack',
-    value: '3',
-    subtext: 'PlanPocket, IntelliQuiz, Pizza Delivery',
+    label: 'Full-Stack Web',
+    value: '5+',
+    subtext: 'Ecomm (PERN), PlanPocket (MERN), IntelliQuiz',
   },
   {
     label: 'Mobile Apps',
@@ -58,14 +58,14 @@ export const STATS = [
     subtext: 'UniNest (Flutter), G News & Calculator (RN)',
   },
   {
-    label: 'Python & AI',
-    value: '3',
-    subtext: 'Vyom, Virtual Mouse & more',
+    label: 'Databases & APIs',
+    value: 'SQL & NoSQL',
+    subtext: 'PostgreSQL, MongoDB, Prisma & REST',
   },
   {
-    label: 'Frontend JS',
-    value: '3',
-    subtext: 'Weather, To-Do & Carbon Footprinter',
+    label: 'Modern Frontend',
+    value: 'React & TS',
+    subtext: 'React, TypeScript, Tailwind, Zustand',
   },
 ];
 

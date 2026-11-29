@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import MagneticButton from './MagneticButton';
-import { resolveAssetUrl } from '../api/client';
 import heroFallback from '../assets/hero.png';
 
 export default function Hero({ site = {} }) {
@@ -13,8 +12,7 @@ export default function Hero({ site = {} }) {
   const heroTitle = site.heroTitle || 'Building Web Apps That Actually Perform';
   const heroBio = site.heroBio || site.bio || 'Full Stack Developer with hands-on experience building responsive, high-performance web applications with React, Node.js, and MongoDB.';
   const heroBgText = site.heroBgText || 'DEVELOPER';
-  const rawAvatarUrl = site.avatarUrl ? site.avatarUrl.trim() : '';
-  const avatarSrc = rawAvatarUrl ? resolveAssetUrl(rawAvatarUrl) : heroFallback;
+  const avatarSrc = site.avatarUrl?.trim() || heroFallback;
 
   useEffect(() => {
     // Only desktop parallax
