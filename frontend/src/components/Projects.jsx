@@ -103,7 +103,17 @@ function ProjectCard({ project, index, onOpenCaseStudy }) {
 export default function Projects({ projects = [] }) {
   const [sectionRef, isInView] = useInView({ threshold: 0.1 });
   const [selectedStudy, setSelectedStudy] = useState(null);
+  const [activeTab, setActiveTab] = useState('all');
   const projectList = Array.isArray(projects) && projects.length > 0 ? projects : [];
+
+  const companyCount = projectList.filter((p) => p.category === 'company' || Boolean(p.caseStudyId)).length;
+  const personalCount = projectList.filter((p) => p.category === 'personal' || (!p.caseStudyId && Boolean(p.link))).length;
+
+  const filteredList = projectList.filter((project) => {
+    if (activeTab === 'company') return project.category === 'company' || Boolean(project.caseStudyId);
+    if (activeTab === 'personal') return project.category === 'personal' || (!project.caseStudyId && Boolean(project.link));
+    return true;
+  });
 
   return (
     <section id="projects" ref={sectionRef} className="projects-modern-section">
@@ -117,13 +127,41 @@ export default function Projects({ projects = [] }) {
             <h2 className="section-main-title">Engineered to Perform</h2>
           </div>
           <p className="section-header-desc">
-            A curated showcase of enterprise production platforms, financial concurrency architectures, and full-stack web applications.
+            A curated showcase of enterprise production platforms, financial concurrency architectures, and personal open-source applications.
           </p>
+        </div>
+
+        {/* Filter Navigation Tabs */}
+        <div className="projects-filter-bar">
+          <button
+            type="button"
+            className={`projects-tab-pill ${activeTab === 'all' ? 'active' : ''}`}
+            onClick={() => setActiveTab('all')}
+            data-cursor="ALL"
+          >
+            All Works <span className="tab-count-badge">{projectList.length}</span>
+          </button>
+          <button
+            type="button"
+            className={`projects-tab-pill ${activeTab === 'company' ? 'active' : ''}`}
+            onClick={() => setActiveTab('company')}
+            data-cursor="ENTERPRISE"
+          >
+            Enterprise Case Studies <span className="tab-count-badge">{companyCount}</span>
+          </button>
+          <button
+            type="button"
+            className={`projects-tab-pill ${activeTab === 'personal' ? 'active' : ''}`}
+            onClick={() => setActiveTab('personal')}
+            data-cursor="PERSONAL"
+          >
+            Personal Projects <span className="tab-count-badge">{personalCount}</span>
+          </button>
         </div>
 
         {/* Projects Grid */}
         <div className={`projects-showcase-grid ${isInView ? 'in-view' : ''}`}>
-          {projectList.map((project, index) => (
+          {filteredList.map((project, index) => (
             <ProjectCard
               key={project.name || index}
               project={project}
