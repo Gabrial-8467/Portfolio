@@ -1,9 +1,0 @@
-node_modules/
-.env
-.env.example
-.env.local
-.env.*.local
-*.log
-data/
-uploads/
-Full SaaS Evaluation:Headless Portfolio.md
