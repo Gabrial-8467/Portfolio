@@ -1,7 +1,7 @@
 export const experience = [
   {
-    period: 'Feb 2026 — Aug 2026',
-    role: 'Intern Web Developer',
+    period: 'Aug 2026 — Present',
+    role: 'Web Developer',
     company: 'Vibrantick Infotech Solutions',
     location: 'Mohali',
     points: [
@@ -12,8 +12,8 @@ export const experience = [
     ],
   },
   {
-    period: 'Aug 2026 — Present',
-    role: 'Web Developer',
+    period: 'Feb 2026 — Aug 2026',
+    role: 'Intern Web Developer',
     company: 'Vibrantick Infotech Solutions',
     location: 'Mohali',
     points: [
