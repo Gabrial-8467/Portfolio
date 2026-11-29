@@ -5,7 +5,7 @@ export const experience = [
     company: 'Vibrantick Infotech Solutions',
     location: 'Mohali',
     points: [
-      'Bhojan Bandhu (Churi-House POS): Architected multi-tenant franchise POS & royalty calculation platform with row-level PostgreSQL lock ordering, automated GST policies, FIFO financial adjustments, offline order reconciliation, and thermal receipt print services.',
+      'Multi-Tenant Franchise POS: Architected enterprise franchise POS & royalty calculation platform with row-level PostgreSQL lock ordering, automated GST policies, FIFO financial adjustments, offline order reconciliation, and thermal receipt print services.',
       'Sales CRM: Engineered a full-stack enterprise CRM (TypeScript, Express, Prisma, PostgreSQL, React) featuring deal stage kanban pipelines, high-precision financial expense tracking (Decimal 14,2), debounced analytics, and role-based permissions.',
       'Database Architecture & Production Safety: Enforced zero-downtime SQL migration pipelines, optimized complex transactional queries, and implemented strict concurrency controls.',
     ],

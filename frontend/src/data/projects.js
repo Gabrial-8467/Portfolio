@@ -2,8 +2,8 @@ export const projects = [
   {
     id: 1,
     meta: 'Company Production System — 2026',
-    name: 'Bhojan Bandhu (Churi-House POS)',
-    desc: 'Multi-tenant franchise POS & royalty management platform. Features PostgreSQL row-level lock ordering for concurrency safety, automated GST policies, FIFO financial adjustments, offline order reconciliation, and thermal receipt print services.',
+    name: 'Multi-Tenant Franchise POS',
+    desc: 'Enterprise franchise POS & royalty calculation platform. Features PostgreSQL row-level lock ordering for concurrency safety, automated GST policies, FIFO financial adjustments, offline order reconciliation, and thermal receipt print services.',
     tags: ['Express.js', 'PostgreSQL', 'React', 'Financial Systems', 'Thermal Printing'],
     link: null,
   },
